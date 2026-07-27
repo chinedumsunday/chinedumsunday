@@ -9,7 +9,7 @@ Building production data pipelines and onchain applications. B.Sc. Statistics ·
 **Open to remote data engineering roles.**
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-chinedumsunday-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/chinedumsunday)
-[![Twitter](https://img.shields.io/badge/X-@chinedum__e__s-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/chinedum_e_s)
+[![Twitter](https://img.shields.io/badge/X-@blocknedu-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/blocknedu)
 [![Email](https://img.shields.io/badge/Email-chinedumsunday5@gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:chinedumsunday5@gmail.com)
 [![DataCamp](https://img.shields.io/badge/DataCamp-Certified%20Data%20Engineer-03EF62?style=flat-square&logo=datacamp&logoColor=white)](https://www.datacamp.com/certificate/DE0013787697060)
 
