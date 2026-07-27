@@ -2,16 +2,14 @@
 
 # Chinedum Emmanuel Sunday
 
-### Software Engineer · Data Engineer · Blockchain Developer
+### Data Engineer · Blockchain Developer
 
-**B.S. Statistics** · **Certified Data Engineer** · Building production systems across Web3, data infrastructure, and full-stack applications
+Building production data pipelines and onchain applications. B.Sc. Statistics · Certified Data Engineer.
 
-[![Blockchain](https://img.shields.io/badge/Blockchain-DAML%20%7C%20Cairo%20%7C%20Solidity-8B5CF6?style=for-the-badge)](#)
-[![Data Engineering](https://img.shields.io/badge/Data-ETL%20%7C%20Pipelines%20%7C%20Cloud-3B82F6?style=for-the-badge)](#)
-[![Full Stack](https://img.shields.io/badge/Full%20Stack-Python%20%7C%20Laravel%20%7C%20APIs-10B981?style=for-the-badge)](#)
+**Open to remote data engineering roles.**
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-chinedumsunday-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/chinedumsunday)
-[![Twitter](https://img.shields.io/badge/Twitter-@BlockNedu-1DA1F2?style=flat-square&logo=twitter&logoColor=white)](https://twitter.com/BlockNedu)
+[![Twitter](https://img.shields.io/badge/X-@chinedum__e__s-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/chinedum_e_s)
 [![Email](https://img.shields.io/badge/Email-chinedumsunday5@gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:chinedumsunday5@gmail.com)
 [![DataCamp](https://img.shields.io/badge/DataCamp-Certified%20Data%20Engineer-03EF62?style=flat-square&logo=datacamp&logoColor=white)](https://www.datacamp.com/certificate/DE0013787697060)
 
@@ -19,76 +17,68 @@
 
 ---
 
-## About Me
+## About
 
-I'm a software engineer with a Statistics background who builds across the stack—from smart contracts and DeFi applications to data pipelines and production web systems. I focus on shipping working software that solves real problems.
+Data engineer with a Statistics background. I build batch pipelines end to end — ingestion from messy real-world sources, orchestration with Airflow, transformation with dbt, warehousing on BigQuery — and I write down the design decisions and the tradeoffs behind them.
 
-**Currently:** Community Moderator [Cantor8](https://cantor8.io) (Canton Network) · Shipping DeFi apps on Starknet · Running automated systems in production
+I also build onchain: DAML applications on Canton Network and Cairo contracts on Starknet.
 
----
-
-## 💼 Experience
-
-| Role | Company | Focus |
-|------|---------|-------|
-| **Community Moderator & Developer** | [Cantor8](https://cantor8.io) | Canton Network ecosystem · DAML smart contracts · Developer community |
+**Currently:** Community Moderator at [Cantor8](https://cantor8.tech) (Canton Network) · Building the Due FX Analytics Platform · Running the MTL News pipeline in production
 
 ---
 
-## 🛠️ Technical Skills
+## Featured Work
 
-### Languages & Frameworks
-```
-Python          ████████████████████  Advanced — data pipelines, automation, APIs
-SQL             ████████████████████  Advanced — PostgreSQL, analytics, optimization
-JavaScript/TS   ████████████████░░░░  Proficient — full-stack applications
-Cairo           ████████████░░░░░░░░  Intermediate — Starknet smart contracts
-DAML            ████████████░░░░░░░░  Intermediate — Canton Network contracts
-Solidity        ████████████░░░░░░░░  Intermediate — EVM smart contracts
-PHP/Laravel     ████████████░░░░░░░░  Intermediate — web applications
-```
+### Data Engineering
 
-### Data & Infrastructure
-| Category | Technologies |
-|----------|-------------|
-| **Data Engineering** | Apache Airflow · dbt · Spark · Pandas · ETL/ELT pipelines |
-| **Databases** | PostgreSQL · MySQL · Data warehousing |
-| **Cloud** | AWS (EC2, Lambda, S3) · Azure · Docker |
-| **APIs & Integration** | REST APIs · Telegram Bot API · Claude API · Webhooks |
+<table>
+<tr>
+<td width="50%">
 
-### Blockchain & Web3
-| Category | Technologies |
-|----------|-------------|
-| **Smart Contracts** | DAML (Canton Network) · Cairo (Starknet) · Solidity (EVM) |
-| **Protocols** | Stellar · Starknet · Ethereum |
-| **DeFi** | Vesu · AVNU · Payment infrastructure |
+**📈 Due FX Analytics Platform** — [Repository](https://github.com/chinedumsunday/due-fx-analytics-platform)
+> Production-grade batch pipeline for a Nigerian remittance startup · *in progress*
 
----
+Three ingestion patterns feeding a dimensional warehouse: CBN official rates (REST API), parallel market rates (JSON API), and transaction data (watermark-based incremental extraction from PostgreSQL).
 
-## 🤝 Soft Skills
+Design decisions documented as ADRs — why daily snapshots beat incremental extraction when a source exposes no date filter, why validation runs after landing rather than before. Data quality checks that catch real upstream problems: mislabelled currency rows, inverted buy/sell rates, stale feeds. Built to a **< $50/month** infrastructure budget.
 
-| Skill | How It Shows Up |
-|-------|-----------------|
-| **Problem-First Thinking** | I build solutions from real friction I've observed, not abstract ideas. Every project starts with a problem worth solving. |
-| **Self-Directed Learning** | Taught myself DAML, Cairo, and Stellar SDK while shipping projects. I don't wait for formal training to start building. |
-| **Clear Communication** | I write documentation, explain technical concepts to non-technical stakeholders, and maintain async collaboration across timezones. |
-| **Ownership & Follow-Through** | I ship. The MTL News pipeline runs 24/7 in production because I built it, deployed it, and maintain it myself. |
-| **Adaptability** | Comfortable moving between blockchain, data engineering, and full-stack work depending on what the problem requires. |
-| **Community Building** | As Cantor8 moderator, I help developers learn, onboard to the ecosystem, and collaborate effectively. |
+`Airflow` `dbt` `BigQuery` `GCS` `PostgreSQL` `Docker` `Metabase`
 
----
+</td>
+<td width="50%">
 
-## 📜 Education & Certifications
+**📡 DataTel** — [Repository](https://github.com/chinedumsunday)
+> Telecom ingestion pipeline
 
-| Credential | Institution | Details |
-|------------|-------------|---------|
-| 🎓 **B.S. Statistics** | University | Data analysis, probability theory, quantitative methods |
-| 📊 **Certified Data Engineer** | [DataCamp](https://www.datacamp.com/certificate/DE0013787697060) | Professional certification in data engineering |
-| 🎓 **Diploma in Data Engineering** | [AltSchool Africa](https://altschoolafrica.com) | Graduating May 2026 |
+24-task Airflow DAG ingesting ~101,000 records into BigQuery with idempotent MERGE loads and incremental processing. Built as the capstone for a professional data engineering programme.
 
----
+`Airflow` `BigQuery` `Python` `SQL`
 
-## 🚀 Featured Projects
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+**📰 MTL News Desk** — [mytradingland.com](https://mytradingland.com)
+> Production 6-layer automated news pipeline
+
+RSS ingestion → LLM classification (Claude API) → Telegram approval bot → Laravel/Inertia.js backend. 91 keywords across five categories, with a 3–5 minute SLA on tier-one macro events (NFP, CPI, FOMC, ECB, BoJ). Running 24/7 on AWS EC2 under systemd.
+
+`Python` `AWS EC2` `Claude API` `Laravel` `Telegram Bot API`
+
+</td>
+<td width="50%">
+
+**🔁 ETL Pipeline Collection**
+> Focused pipelines across several domains
+
+[Crypto market data](https://github.com/chinedumsunday/coingecko_pipeline) (CoinGecko, rate limiting and validation) · [YouTube analytics](https://github.com/chinedumsunday/youtube_pipeline) (video and channel metrics) · [Weather](https://github.com/chinedumsunday/weather_pipeline) (with automated quality checks) · [Global countries](https://github.com/chinedumsunday/countries_pipeline) (multi-source aggregation).
+
+`Python` `Pandas` `Airflow` `REST APIs`
+
+</td>
+</tr>
+</table>
 
 ### Blockchain & DeFi
 
@@ -96,157 +86,85 @@ PHP/Laravel     ████████████░░░░░░░░  In
 <tr>
 <td width="50%">
 
-**🚀 StarkPay**
-> Onchain invoice & payment link generator on Starknet
+**⛓️ Canton Network Applications**
+> Five full-stack DAML applications
 
-Built for Starkzap Developer Bounty Program. Merchants generate shareable payment links settled directly onchain.
+Marketplace, loan manager, treasury, loyalty, and compliance applications — each with a React frontend against Canton LocalNet. Plus nine smaller DAML projects in a dedicated learning repository.
 
-`Cairo` `Starknet` `DeFi` `Payments`
+`DAML` `Canton Network` `React` `Enterprise Blockchain`
 
 </td>
 <td width="50%">
 
-**💰 StarkSave**
-> Automated savings app with DCA and yield
+**🚀 StarkPay**
+> Onchain invoice and payment link generator
 
-Combines Vesu lending yield with AVNU DCA orders for automated savings that earn while you hold.
+Built for the Starkzap Developer Bounty Program. Merchants generate shareable payment links settled directly onchain.
 
-`Cairo` `Vesu` `AVNU` `DeFi`
+`Cairo` `Starknet` `Payments`
 
 </td>
 </tr>
 <tr>
+<td width="50%">
+
+**💰 StarkSave**
+> Automated savings with DCA and yield
+
+Combines Vesu lending yield with AVNU DCA orders — automated savings that earn while you hold.
+
+`Cairo` `Vesu` `AVNU` `DeFi`
+
+</td>
 <td width="50%">
 
 **🏦 Stablecoin Payment API**
 > Cross-border payment middleware on Stellar
 
-API-first stablecoin infrastructure for the NGN/USD corridor. Clean REST interface abstracting blockchain complexity.
+API-first stablecoin infrastructure for the NGN/USD corridor. A clean REST interface abstracting blockchain complexity.
 
 `Stellar` `Stablecoins` `REST API` `Fintech`
 
 </td>
-<td width="50%">
-
-**📜 DAML Smart Contracts**
-> Enterprise blockchain development
-
-Building smart contracts for the Canton Network ecosystem. Working toward Canton Onboarding Manager mini-app.
-
-`DAML` `Canton Network` `Enterprise`
-
-</td>
-</tr>
-</table>
-
-### Data Engineering & Automation
-
-<table>
-<tr>
-<td width="50%">
-
-**📰 MTL News Desk** — [mytradingland.com](https://mytradingland.com)
-> Production 6-layer automated news pipeline
-
-End-to-end system: RSS ingestion → LLM processing (Claude API) → Telegram approval bot → Laravel/Inertia.js backend. Running 24/7 on AWS EC2 with systemd services.
-
-`Python` `AWS EC2` `Claude API` `Laravel` `Telegram Bot`
-
-</td>
-<td width="50%">
-
-**🪙 Crypto Market Pipeline** — [Repository](https://github.com/chinedumsunday/coingecko_pipeline)
-> Real-time cryptocurrency ETL
-
-Automated extraction from CoinGecko API, transformation with Pandas, structured storage for analysis. Handles rate limiting and data validation.
-
-`Python` `Pandas` `REST APIs` `ETL`
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-**🎬 YouTube Data Pipeline** — [Repository](https://github.com/chinedumsunday/youtube_pipeline)
-> Video & channel analytics ETL
-
-Extracts video metadata, channel statistics, and engagement metrics from YouTube API. Transforms and loads for trend analysis.
-
-`Python` `YouTube API` `Pandas` `ETL`
-
-</td>
-<td width="50%">
-
-**☀️ Weather Data Pipeline** — [Repository](https://github.com/chinedumsunday/weather_pipeline)
-> End-to-end pipeline with quality checks
-
-Fetches weather data from OpenWeatherMap API, performs automated data quality validation, stores in structured format.
-
-`Python` `Airflow` `Data Quality` `ETL`
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-**🌍 Global Countries Pipeline** — [Repository](https://github.com/chinedumsunday/countries_pipeline)
-> Multi-source data aggregation
-
-Aggregates and standardizes country-level data (population, geography, economics) from multiple APIs into unified database.
-
-`Python` `SQL` `APIs` `Data Integration`
-
-</td>
-<td width="50%">
-
-**🔗 Blockchain Results System** — [Repository](https://github.com/chinedumsunday/blockchainresults)
-> Exam validation on blockchain
-
-Student exam results validation using blockchain integration with traditional databases.
-
-`Solidity` `Python` `Web3`
-
-</td>
 </tr>
 </table>
 
 ---
 
-## 📊 GitHub Activity
+## Tools
+
+| Category | Technologies |
+|----------|-------------|
+| **Languages** | Python · SQL · JavaScript/TypeScript · Cairo · DAML · Solidity · PHP |
+| **Orchestration & Transform** | Apache Airflow · dbt · Pandas · Spark |
+| **Warehouse & Databases** | BigQuery · PostgreSQL · MySQL · dimensional modelling |
+| **Cloud & Infra** | GCP (BigQuery, GCS, IAM) · AWS (EC2, Lambda, S3) · Docker · Docker Compose |
+| **BI & Monitoring** | Metabase · Grafana · Cloud Monitoring |
+| **Blockchain** | Canton Network · Starknet · Stellar · Ethereum |
+
+---
+
+## Education & Certifications
+
+| Credential | Institution | Details |
+|------------|-------------|---------|
+| **Professional Diploma, Data Engineering** | [AltSchool Africa](https://altschoolafrica.com) | Awarded 2026 |
+| **Professional Data Engineer** | [DataCamp](https://www.datacamp.com/certificate/DE0013787697060) | Certification ID DE0013787697060 |
+| **B.Sc. Statistics** | University of Nigeria, Nsukka | Data analysis, probability theory, quantitative methods |
+
+---
+
+## Open To
+
+- **Remote data engineering roles** — pipelines, orchestration, warehousing, analytics engineering
+- **Contract work** on data infrastructure or Web3 projects
+- **Collaborations** in fintech and developer tooling
+
+---
 
 <div align="center">
-
-| Stats | Languages |
-|-------|-----------|
-| <img src="https://github-readme-stats.vercel.app/api?username=chinedumsunday&show_icons=true&include_all_commits=true&hide_border=true&theme=default" alt="GitHub Stats" /> | <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=chinedumsunday&langs_count=8&layout=compact&hide_border=true&theme=default" alt="Top Languages" /> |
-
-</div>
-
----
-
-## 🎯 What I'm Working On
-
-- **Cantor8** — Supporting the Canton Network developer community and building DAML applications
-- **Starkzap Bounty Program** — Shipping weekly DeFi applications on Starknet
-- **Cross-Border Payments** — Designing Stellar-based stablecoin infrastructure
-- **Production Systems** — Maintaining and scaling the MTL News pipeline
-
----
-
-## 💼 Open To
-
-- **Full-time roles** in blockchain development, data engineering, or backend/full-stack engineering
-- **Contract work** on Web3, DeFi, or data infrastructure projects
-- **Collaborations** on open-source projects in fintech or developer tooling
-
----
-
-<div align="center">
-
-### Let's Connect
 
 [![Email](https://img.shields.io/badge/Email-chinedumsunday5@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:chinedumsunday5@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-chinedumsunday-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/chinedumsunday)
-[![Twitter](https://img.shields.io/badge/Twitter-@BlockNedu-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/BlockNedu)
 
 </div>
