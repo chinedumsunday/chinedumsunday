@@ -8,6 +8,7 @@ Building production data pipelines and onchain applications. B.Sc. Statistics ·
 
 **Open to remote data engineering roles.**
 
+[![Website](https://img.shields.io/badge/Website-chinedumsunday.com-111111?style=flat-square&logo=googlechrome&logoColor=white)](https://chinedumsunday.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-chinedumsunday-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/chinedumsunday)
 [![Twitter](https://img.shields.io/badge/X-@blocknedu-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/blocknedu)
 [![Email](https://img.shields.io/badge/Email-chinedumsunday5@gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:chinedumsunday5@gmail.com)
@@ -24,6 +25,8 @@ Data engineer with a Statistics background. I build batch pipelines end to end �
 I also build onchain: DAML applications on Canton Network and Cairo contracts on Starknet.
 
 **Currently:** Community Moderator at [Cantor8](https://cantor8.tech) (Canton Network) · Building the Due FX Analytics Platform · Running the MTL News pipeline in production
+
+**Portfolio & case studies:** [chinedumsunday.com](https://chinedumsunday.com)
 
 ---
 
@@ -164,6 +167,7 @@ API-first stablecoin infrastructure for the NGN/USD corridor. A clean REST inter
 
 <div align="center">
 
+[![Website](https://img.shields.io/badge/chinedumsunday.com-111111?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chinedumsunday.com)
 [![Email](https://img.shields.io/badge/Email-chinedumsunday5@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:chinedumsunday5@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-chinedumsunday-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/chinedumsunday)
 
