@@ -98,9 +98,9 @@ Web3 updates on X: [@blocknedu](https://x.com/blocknedu)
 <td width="50%">
 
 **⛓️ Canton Network Applications** — [Marketplace](https://github.com/chinedumsunday/canton-marketplace) · [Loyalty](https://github.com/chinedumsunday/canton-loyalty) · [Treasury](https://github.com/chinedumsunday/canton-treasury_practice) · [DAML lessons](https://github.com/chinedumsunday/daml-lessons)
-> Five full-stack DAML applications
+> Three full-stack DAML applications plus a DAML learning repo
 
-Marketplace, loan manager, treasury, loyalty, and compliance applications, each with a React frontend against Canton LocalNet. Plus nine smaller DAML projects in a dedicated learning repository.
+Marketplace, loyalty and treasury applications, each with DAML contracts and a React frontend against Canton LocalNet. Plus a learning repository of about 28 DAML modules and tests, including lending and onboarding models.
 
 `DAML` `Canton Network` `React` `Enterprise Blockchain`
 
