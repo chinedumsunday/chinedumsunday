@@ -10,7 +10,7 @@ I build data pipelines that run in production: real-time ingestion, LLM-assisted
 
 [![Website](https://img.shields.io/badge/Website-chinedumsunday.com-111111?style=flat-square&logo=googlechrome&logoColor=white)](https://chinedumsunday.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-chinedumsunday-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/chinedumsunday)
-[![Twitter](https://img.shields.io/badge/X-@blocknedu-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/blocknedu)
+[![X](https://img.shields.io/badge/X-@chinedum__e__s-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/chinedum_e_s)
 [![Email](https://img.shields.io/badge/Email-chinedumsunday5@gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:chinedumsunday5@gmail.com)
 [![DataCamp](https://img.shields.io/badge/DataCamp-Certified%20Data%20Engineer-03EF62?style=flat-square&logo=datacamp&logoColor=white)](https://www.datacamp.com/certificate/DE0013787697060)
 
@@ -91,11 +91,13 @@ Design decisions documented as ADRs. Data quality checks that catch real upstrea
 
 ### Blockchain & DeFi
 
+Web3 updates on X: [@blocknedu](https://x.com/blocknedu)
+
 <table>
 <tr>
 <td width="50%">
 
-**⛓️ Canton Network Applications** — [Marketplace](https://github.com/chinedumsunday/canton-marketplace) · [Loyalty](https://github.com/chinedumsunday/canton-loyalty) · [DAML lessons](https://github.com/chinedumsunday/daml-lessons)
+**⛓️ Canton Network Applications** — [Marketplace](https://github.com/chinedumsunday/canton-marketplace) · [Loyalty](https://github.com/chinedumsunday/canton-loyalty) · [Treasury](https://github.com/chinedumsunday/canton-treasury_practice) · [DAML lessons](https://github.com/chinedumsunday/daml-lessons)
 > Five full-stack DAML applications
 
 Marketplace, loan manager, treasury, loyalty, and compliance applications, each with a React frontend against Canton LocalNet. Plus nine smaller DAML projects in a dedicated learning repository.
@@ -105,10 +107,10 @@ Marketplace, loan manager, treasury, loyalty, and compliance applications, each 
 </td>
 <td width="50%">
 
-**🚀 StarkPay** — [Repository](https://github.com/chinedumsunday/StarkPay)
-> Onchain invoice and payment link generator
+**🚀 StarkPay** — [Repository](https://github.com/chinedumsunday/StarkPay) · [Live demo](https://stark-pay-beta.vercel.app)
+> Gasless invoice payments on Starknet
 
-Built for the Starkzap Developer Bounty Program. Merchants generate shareable payment links settled directly onchain.
+Submitted to the WP1 Developer Bounty (Builder Track). Anyone can create a shareable payment link and get paid onchain in seconds, while clients pay with just their email: no wallet, seed phrase or gas tokens.
 
 `Cairo` `Starknet` `Payments`
 
