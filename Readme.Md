@@ -38,17 +38,11 @@ Data engineer with a **B.Sc. in Statistics** and a **Professional Diploma in Dat
   <img src="https://img.shields.io/badge/license-MIT-1A2E4A?style=flat-square" alt="MIT">
 </p>
 
-```mermaid
-flowchart LR
-    A[RSS · APIs · X · calendars] --> B[Normalise]
-    B --> C[Event grouping<br/>and dedup]
-    C --> D[LLM classify<br/>and summarise]
-    D --> E{Quality gates}
-    E -->|pass| F[Tier]
-    E -->|fail| H[Hold with reason]
-    F --> G[Telegram approval]
-    G --> P[Publish lock<br/>and read-back]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/newsdesk-flow-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/newsdesk-flow-light.svg">
+  <img alt="newsdesk pipeline: sources, normalise, group and dedup, LLM classify, quality gates, tier, Telegram approval, publish with read-back. Failed items are held with a reason." src="./assets/newsdesk-flow-dark.svg" width="100%">
+</picture>
 
 - **One event, one story:** cross-source grouping and dedup, so three wires reporting the same release become a single post.
 - **Verified, not guessed:** figures are checked against the official calendar, names and dates are corrected, and LLM boilerplate is blocked.
@@ -151,12 +145,10 @@ Gasless invoice payments on Starknet. Share a payment link and clients pay with 
 
 ### 🎓 Education & certifications
 
-| | |
-|---|---|
-| 🏅 **Professional Data Engineer** | [DataCamp](https://www.datacamp.com/certificate/DE0013787697060) · ID DE0013787697060 |
-| 🎓 **Professional Diploma, Data Engineering** | [AltSchool Africa](https://altschoolafrica.com) · 2026 |
-| 📊 **B.Sc. Statistics** | University of Nigeria, Nsukka |
-| 🏆 **Cresco by Hanu Scholarship** | |
+- 🏅 **Professional Data Engineer**, [DataCamp](https://www.datacamp.com/certificate/DE0013787697060) · ID DE0013787697060
+- 🎓 **Professional Diploma, Data Engineering**, [AltSchool Africa](https://altschoolafrica.com) · 2026
+- 📊 **B.Sc. Statistics**, University of Nigeria, Nsukka
+- 🏆 **Cresco by Hanu Scholarship**
 
 ---
 
