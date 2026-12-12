@@ -1,184 +1,166 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
+  <img alt="Chinedum Emmanuel Sunday: Data Engineer, real-time and batch pipelines. Open to remote data engineering roles." src="./assets/banner-dark.svg" width="100%">
+</picture>
 
-# Chinedum Emmanuel Sunday
-
-### Data Engineer · Real-time & Batch Pipelines · Blockchain Developer
-
-I build data pipelines that run in production: real-time ingestion, LLM-assisted processing with quality gates, and batch warehousing on GCP. B.Sc. Statistics · Certified Data Engineer.
-
-**Open to remote data engineering roles.**
-
-[![Website](https://img.shields.io/badge/Website-chinedumsunday.com-111111?style=flat-square&logo=googlechrome&logoColor=white)](https://chinedumsunday.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-chinedumsunday-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/chinedumsunday)
-[![X](https://img.shields.io/badge/X-@chinedum__e__s-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/chinedum_e_s)
-[![Email](https://img.shields.io/badge/Email-chinedumsunday5@gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:chinedumsunday5@gmail.com)
-[![DataCamp](https://img.shields.io/badge/DataCamp-Certified%20Data%20Engineer-03EF62?style=flat-square&logo=datacamp&logoColor=white)](https://www.datacamp.com/certificate/DE0013787697060)
-
-</div>
+<p align="center">
+  <a href="https://chinedumsunday.com"><img src="https://img.shields.io/badge/Portfolio-chinedumsunday.com-1A2E4A?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/chinedumsunday"><img src="https://img.shields.io/badge/LinkedIn-chinedumsunday-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="mailto:chinedumsunday5@gmail.com"><img src="https://img.shields.io/badge/Email-Get%20in%20touch-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+  <a href="https://x.com/chinedum_e_s"><img src="https://img.shields.io/badge/X-@chinedum__e__s-000000?style=for-the-badge&logo=x&logoColor=white" alt="X"></a>
+  <a href="https://chinedumsunday.com/uploads/Chinedum_Sunday_Data_Engineer_CV.pdf"><img src="https://img.shields.io/badge/CV-Download-0E7FC0?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Download CV"></a>
+</p>
 
 ---
 
-## About
+### 👋 About
 
-Data engineer with a Statistics background. I build pipelines end to end, from messy real-world sources to something people can rely on:
+Data engineer with a **B.Sc. in Statistics** and a **Professional Diploma in Data Engineering**. I build pipelines end to end, and I care most about the parts that make data trustworthy:
 
-- **Real-time:** streaming news and market data through LLM classification, deduplication and validation gates, with a human approval step and a minutes-level SLA.
-- **Batch:** orchestration with Airflow, transformation with dbt, warehousing on BigQuery, with design decisions and tradeoffs written down as ADRs.
-- **Onchain:** DAML applications on Canton Network and Cairo contracts on Starknet.
+- ⚡ **Real-time:** streaming news and market data through deduplication, validation gates and LLM classification, with a human approval step before anything publishes.
+- 🏗️ **Batch:** Airflow orchestration, dbt transformation and BigQuery warehousing on GCP, with design decisions written down as ADRs.
+- ✅ **Quality:** idempotent loads, data tests that catch real upstream problems, CI on every push, clear docs.
+- ⛓️ **Onchain:** DAML applications on Canton Network and Cairo on Starknet.
 
-I care about the unglamorous parts: idempotent loads, data quality checks that catch real upstream problems, tests, CI and clear docs.
-
-**Currently:** Community Moderator at [Cantor8](https://cantor8.tech) (Canton Network) · Building the Due FX Analytics Platform · Maintaining [newsdesk](https://github.com/chinedumsunday/newsdesk) (open source)
-
-**Portfolio & case studies:** [chinedumsunday.com](https://chinedumsunday.com)
+**Now:** Community Moderator at [Cantor8](https://cantor8.tech) (Canton Network) · Maintaining [newsdesk](https://github.com/chinedumsunday/newsdesk) · Open to **remote data engineering roles**
 
 ---
 
-## Featured Work
+### 🚀 Featured: [newsdesk](https://github.com/chinedumsunday/newsdesk)
 
-### Data Engineering
+**A real-time news pipeline that refuses to publish anything it can't verify.** It ingests RSS, JSON APIs, X and official economic calendars, drafts stories with an LLM, and runs every item through deterministic gates before a human approves it.
+
+<p>
+  <img src="https://img.shields.io/badge/tests-182%20passing-2ea44f?style=flat-square" alt="182 tests">
+  <img src="https://img.shields.io/badge/CI-Python%203.11%20%7C%203.12%20%7C%203.13-0E7FC0?style=flat-square&logo=githubactions&logoColor=white" alt="CI">
+  <img src="https://img.shields.io/badge/Docker-ready-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/license-MIT-1A2E4A?style=flat-square" alt="MIT">
+</p>
+
+```mermaid
+flowchart LR
+    A[RSS · APIs · X · calendars] --> B[Normalise]
+    B --> C[Event grouping<br/>and dedup]
+    C --> D[LLM classify<br/>and summarise]
+    D --> E{Quality gates}
+    E -->|pass| F[Tier]
+    E -->|fail| H[Hold with reason]
+    F --> G[Telegram approval]
+    G --> P[Publish lock<br/>and read-back]
+```
+
+- **One event, one story:** cross-source grouping and dedup, so three wires reporting the same release become a single post.
+- **Verified, not guessed:** figures are checked against the official calendar, names and dates are corrected, and LLM boilerplate is blocked.
+- **Nothing silently lost:** a hold-with-reason state machine means every story is either published or held with a visible reason.
+- **Built to run:** source-health and SLA alerts, secret redaction in logs, pluggable sources, LLMs and publishers.
+
+---
+
+### 🧱 More work
 
 <table>
 <tr>
-<td width="50%">
+<td width="50%" valign="top">
 
-**📰 newsdesk** — [Repository](https://github.com/chinedumsunday/newsdesk)
-> Real-time news pipeline with quality gates and human-in-the-loop approval · *v1.0.0*
+#### 📈 [Due FX Analytics Platform](https://github.com/chinedumsunday/due-fx-analytics-platform)
+Simulated Nigerian fintech remittance analytics on GCP. Three ingestion patterns (REST, JSON, watermark-based incremental from PostgreSQL) into a dimensional BigQuery warehouse. **36 dbt tests** catch mislabelled currency rows, inverted rates and stale feeds. Built to a **< $50/month** budget.
 
-Ingests RSS, JSON APIs, X and official economic calendars, then runs every story through cross-source event grouping and dedup, release verification against official data, entity and date correction, and boilerplate filtering before Claude-assisted classification, tiering and Telegram approval. Publish lock with read-back, source-health and SLA alerts, secret redaction in logs. Pluggable sources, LLM providers and publishers.
-
-**182 tests** · CI on Python 3.11–3.13 · Docker · MIT
-
-`Python` `Claude API` `SQLite/Postgres` `Docker` `GitHub Actions` `Telegram Bot API`
+`Airflow` `dbt` `BigQuery` `PostgreSQL` `Metabase`
 
 </td>
-<td width="50%">
+<td width="50%" valign="top">
 
-**📈 Due FX Analytics Platform** — [Repository](https://github.com/chinedumsunday/due-fx-analytics-platform)
-> Production-grade batch pipeline for a Nigerian remittance startup · *in progress*
+#### 📡 [DataTel](https://github.com/chinedumsunday/Altschool-karatu-capsone-datatel-project)
+Telecom ingestion pipeline, my AltSchool capstone. A **24-task Airflow DAG** loading **~101,000 records** from PostgreSQL into BigQuery, with quality checks, incremental staging and idempotent MERGE loads for safe re-runs. Fully Dockerised.
 
-Three ingestion patterns feeding a dimensional warehouse: CBN official rates (REST API), parallel market rates (JSON API), and transaction data (watermark-based incremental extraction from PostgreSQL).
-
-Design decisions documented as ADRs. Data quality checks that catch real upstream problems: mislabelled currency rows, inverted buy/sell rates, stale feeds. Built to a **< $50/month** infrastructure budget.
-
-`Airflow` `dbt` `BigQuery` `GCS` `PostgreSQL` `Docker` `Metabase`
+`Airflow` `BigQuery` `PostgreSQL` `Docker`
 
 </td>
 </tr>
 <tr>
-<td width="50%">
+<td width="50%" valign="top">
 
-**📡 DataTel** — [Repository](https://github.com/chinedumsunday/Altschool-karatu-capsone-datatel-project)
-> Telecom ingestion pipeline
+#### 💳 [Payment Reconciliation](https://github.com/chinedumsunday/financial-reconciliation-pipeline)
+Cleans messy multi-provider payment logs (five amount formats, test orders, retries), archives raw events to MongoDB for audit, and reconciles payments against bank settlements in SQL to surface orphans and the discrepancy gap.
 
-24-task Airflow DAG ingesting ~101,000 records into BigQuery with idempotent MERGE loads and incremental processing. Built as the capstone for a professional data engineering programme.
-
-`Airflow` `BigQuery` `Python` `SQL`
+`Python` `PostgreSQL` `MongoDB` `SQL`
 
 </td>
-<td width="50%">
+<td width="50%" valign="top">
 
-**🔁 ETL Pipeline Collection**
-> Focused pipelines across several domains
+#### 🔁 ETL collection
+Focused pipelines with validation and logging: [CoinGecko](https://github.com/chinedumsunday/coingecko_pipeline) (rate limiting) · [YouTube](https://github.com/chinedumsunday/youtube_pipeline) · [Weather](https://github.com/chinedumsunday/weather_pipeline) · [Countries](https://github.com/chinedumsunday/countries_pipeline) (quality checks) · [Last.fm](https://github.com/chinedumsunday/lastfm_pipeline)
 
-[Crypto market data](https://github.com/chinedumsunday/coingecko_pipeline) (CoinGecko, rate limiting and validation) · [YouTube analytics](https://github.com/chinedumsunday/youtube_pipeline) (video and channel metrics) · [Weather](https://github.com/chinedumsunday/weather_pipeline) (with automated quality checks) · [Global countries](https://github.com/chinedumsunday/countries_pipeline) (multi-source aggregation) · [Financial reconciliation](https://github.com/chinedumsunday/financial-reconciliation-pipeline).
+`Python` `pandas` `REST APIs` `SQLite`
 
-`Python` `Pandas` `Airflow` `REST APIs`
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+#### ⛓️ Canton Network apps
+Three full-stack apps, [Marketplace](https://github.com/chinedumsunday/canton-marketplace), [Loyalty](https://github.com/chinedumsunday/canton-loyalty) and [Treasury](https://github.com/chinedumsunday/canton-treasury_practice), with DAML contracts and React frontends on Canton LocalNet, plus [~28 DAML modules](https://github.com/chinedumsunday/daml-lessons) including lending and onboarding models.
+
+`DAML` `Canton` `React`
+
+</td>
+<td width="50%" valign="top">
+
+#### 🚀 [StarkPay](https://github.com/chinedumsunday/StarkPay) · [live demo](https://stark-pay-beta.vercel.app)
+Gasless invoice payments on Starknet. Share a payment link and clients pay with just their email: no wallet, seed phrase or gas tokens. WP1 Developer Bounty submission.
+
+`Cairo` `Starknet` `TypeScript`
 
 </td>
 </tr>
 </table>
 
-### Blockchain & DeFi
-
-Web3 updates on X: [@blocknedu](https://x.com/blocknedu)
-
-<table>
-<tr>
-<td width="50%">
-
-**⛓️ Canton Network Applications** — [Marketplace](https://github.com/chinedumsunday/canton-marketplace) · [Loyalty](https://github.com/chinedumsunday/canton-loyalty) · [Treasury](https://github.com/chinedumsunday/canton-treasury_practice) · [DAML lessons](https://github.com/chinedumsunday/daml-lessons)
-> Three full-stack DAML applications plus a DAML learning repo
-
-Marketplace, loyalty and treasury applications, each with DAML contracts and a React frontend against Canton LocalNet. Plus a learning repository of about 28 DAML modules and tests, including lending and onboarding models.
-
-`DAML` `Canton Network` `React` `Enterprise Blockchain`
-
-</td>
-<td width="50%">
-
-**🚀 StarkPay** — [Repository](https://github.com/chinedumsunday/StarkPay) · [Live demo](https://stark-pay-beta.vercel.app)
-> Gasless invoice payments on Starknet
-
-Submitted to the WP1 Developer Bounty (Builder Track). Anyone can create a shareable payment link and get paid onchain in seconds, while clients pay with just their email: no wallet, seed phrase or gas tokens.
-
-`Cairo` `Starknet` `Payments`
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-**💰 StarkSave**
-> Automated savings with DCA and yield
-
-Combines Vesu lending yield with AVNU DCA orders: automated savings that earn while you hold.
-
-`Cairo` `Vesu` `AVNU` `DeFi`
-
-</td>
-<td width="50%">
-
-**🏦 Stablecoin Payment API**
-> Cross-border payment middleware on Stellar
-
-API-first stablecoin infrastructure for the NGN/USD corridor. A clean REST interface abstracting blockchain complexity.
-
-`Stellar` `Stablecoins` `REST API` `Fintech`
-
-</td>
-</tr>
-</table>
+<sub>Web3 updates on X: <a href="https://x.com/blocknedu">@blocknedu</a></sub>
 
 ---
 
-## Tools
+### 🛠️ Stack
 
-| Category | Technologies |
-|----------|-------------|
-| **Languages** | Python · SQL · JavaScript/TypeScript · Cairo · DAML · Solidity · PHP |
-| **Orchestration & Transform** | Apache Airflow · dbt · Pandas · Spark |
-| **Warehouse & Databases** | BigQuery · PostgreSQL · MySQL · SQLite · dimensional modelling |
-| **Real-time & LLM** | RSS/API/X ingestion · Claude API · event grouping & dedup · Telegram Bot API |
-| **Cloud & Infra** | GCP (BigQuery, GCS, IAM) · AWS (EC2, Lambda, S3) · Docker · Docker Compose · systemd |
-| **Quality & Delivery** | pytest · ruff · GitHub Actions CI · gitleaks |
-| **BI & Monitoring** | Metabase · Grafana · Cloud Monitoring |
-| **Blockchain** | Canton Network · Starknet · Stellar · Ethereum |
-
----
-
-## Education & Certifications
-
-| Credential | Institution | Details |
-|------------|-------------|---------|
-| **Professional Diploma, Data Engineering** | [AltSchool Africa](https://altschoolafrica.com) | Awarded 2026 |
-| **Professional Data Engineer** | [DataCamp](https://www.datacamp.com/certificate/DE0013787697060) | Certification ID DE0013787697060 |
-| **B.Sc. Statistics** | University of Nigeria, Nsukka | Data analysis, probability theory, quantitative methods |
-
----
-
-## Open To
-
-- **Remote data engineering roles**: pipelines, orchestration, warehousing, analytics engineering, LLM data pipelines
-- **Contract work** on data infrastructure, automation or Web3 projects
-- **Collaborations** in fintech and developer tooling
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white" alt="SQL">
+  <img src="https://img.shields.io/badge/Apache%20Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white" alt="Airflow">
+  <img src="https://img.shields.io/badge/dbt-FF694B?style=flat-square&logo=dbt&logoColor=white" alt="dbt">
+  <img src="https://img.shields.io/badge/BigQuery-669DF6?style=flat-square&logo=googlebigquery&logoColor=white" alt="BigQuery">
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB">
+  <img src="https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="pandas">
+  <br>
+  <img src="https://img.shields.io/badge/Google%20Cloud-4285F4?style=flat-square&logo=googlecloud&logoColor=white" alt="GCP">
+  <img src="https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white" alt="AWS">
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions">
+  <img src="https://img.shields.io/badge/Metabase-509EE3?style=flat-square&logo=metabase&logoColor=white" alt="Metabase">
+  <img src="https://img.shields.io/badge/Claude%20API-D97757?style=flat-square&logo=anthropic&logoColor=white" alt="Claude API">
+  <img src="https://img.shields.io/badge/Telegram%20Bot%20API-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram">
+  <br>
+  <img src="https://img.shields.io/badge/DAML-1A2E4A?style=flat-square" alt="DAML">
+  <img src="https://img.shields.io/badge/Canton%20Network-0E7FC0?style=flat-square" alt="Canton">
+  <img src="https://img.shields.io/badge/Cairo%20%C2%B7%20Starknet-0C0C4F?style=flat-square" alt="Starknet">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React">
+</p>
 
 ---
 
-<div align="center">
+### 🎓 Education & certifications
 
-[![Website](https://img.shields.io/badge/chinedumsunday.com-111111?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chinedumsunday.com)
-[![Email](https://img.shields.io/badge/Email-chinedumsunday5@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:chinedumsunday5@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-chinedumsunday-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/chinedumsunday)
+| | |
+|---|---|
+| 🏅 **Professional Data Engineer** | [DataCamp](https://www.datacamp.com/certificate/DE0013787697060) · ID DE0013787697060 |
+| 🎓 **Professional Diploma, Data Engineering** | [AltSchool Africa](https://altschoolafrica.com) · 2026 |
+| 📊 **B.Sc. Statistics** | University of Nigeria, Nsukka |
+| 🏆 **Cresco by Hanu Scholarship** | |
 
-</div>
+---
+
+<p align="center">
+  <b>Hiring for data engineering?</b> I'd love to hear about it.<br>
+  <a href="mailto:chinedumsunday5@gmail.com">chinedumsunday5@gmail.com</a> · <a href="https://chinedumsunday.com">chinedumsunday.com</a> · <a href="https://www.linkedin.com/in/chinedumsunday">LinkedIn</a>
+</p>
